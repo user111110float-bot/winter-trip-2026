@@ -594,7 +594,7 @@ const DAYS = [
     route:["Esquilino Rome", "Vatican Museums", "St. Peter's Basilica", "Trastevere Rome", "Esquilino Rome"], rmode:"walking",
     plan:[
       {t:"08:00", title:"梵蒂岡導覽（已訂）", desc:"博物館開門第一場，免排隊進場，導遊帶看博物館、西斯汀禮拜堂，最後走進聖彼得大教堂。集合點在 Diplomatic Hotel 門口（Via Plauto 24，聖天使城堡西北邊），提早 15 分鐘到。07:15 出門，地鐵 A 線 Termini 到 Ottaviano 約 15 分鐘，再走約 10 分鐘；計程車約 15–20 分鐘", map:"Diplomatic Hotel Via Plauto 24 Roma"},
-      {t:"11:30", title:"聖彼得大教堂登頂", desc:"551 階（可搭電梯到一半），看羅馬全景，新年許願最靈", map:"Basilica di San Pietro"},
+      {t:"11:30", title:"聖彼得圓頂（已訂，電梯）", desc:"導覽在大教堂裡結束後，跟著藍色路線（BLUE）的指標走到教堂內的 Sobieski 電梯口，11:15 前到，會再掃一次 QR Code。搭電梯到露台，再爬 320 階到頂，看羅馬全景。導覽拖到 11:10 還沒結束，就先跟導遊說一聲離團", map:"Basilica di San Pietro"},
       {t:"13:00", title:"午餐", desc:"聖彼得廣場旁的 Borgo 或 Prati 一帶（餐廳待訂）"},
       {t:"14:30", title:"沿台伯河走到 Trastevere", desc:"經聖天使城堡沿河散步約 30 分鐘；累了就搭計程車約 10 分鐘", map:"Lungotevere Gianicolense Roma"},
       {t:"15:15", title:"Trastevere 散步", desc:"Santa Maria in Trastevere 教堂的金色馬賽克、爬滿常春藤的石板小巷；嘴饞就在 Piazza Trilussa 吃 Trapizzino 三角口袋披薩", map:"Santa Maria in Trastevere"},
@@ -660,7 +660,7 @@ const BOOKINGS = [
   {id:"dinner-nye", item:"跨年夜晚餐 20:00", day:"D13", status:"待訂", where:"餐廳官網或 TheFork", note:"選特萊維噴泉附近的餐廳，吃完直接走過去跨年"},
   {id:"lunch-newyear", item:"1/1 新年午餐 + 晚餐", day:"D14", status:"待訂", where:"餐廳官網或 TheFork", note:"很多餐廳 1/1 關門，兩餐都要先訂"},
   {id:"vatican-tour", item:"梵蒂岡、西斯汀禮拜堂及聖彼得大教堂免排隊導覽（1/2 08:00，2 人）", day:"D15", status:"已訂", where:"GetYourGuide", note:"門票在 GetYourGuide App 裡，可離線使用，可以加到 Google 錢包；集合點 Diplomatic Hotel 門口（Via Plauto 24）；梵蒂岡要遮膝蓋和肩膀"},
-  {id:"stpeter-dome", item:"聖彼得大教堂圓頂", day:"D15", status:"待訂", where:"官網或 GetYourGuide", gyg:{url:"https://www.getyourguide.com/rome-l33/rome-st-peter-s-basilica-w-climb-to-the-dome-crypt-t78613/", price:"US$53 起／人", rating:"4.6（1,605 則）"}, note:"官網約 €22（含電梯）；GetYourGuide 版本含導遊"},
+  {id:"stpeter-dome", item:"聖彼得圓頂・電梯（1/2 11:30，2 人）", day:"D15", status:"已訂", where:"聖彼得大教堂官網", note:"2 人 €44；記名，不能退、不能改；圓頂入口在教堂內的 Sobieski 電梯（藍色路線），11:15 前到；系統另外排了 10:30 的大教堂入場（從 Via di Porta Angelica 的線上預約通道進），跟導覽一起進教堂就用不到；前 24 小時會收到語音導覽的信；不能帶背包和大包包"},
   {id:"borghese", item:"博爾蓋塞美術館（1/3 11:00 時段，可選）", day:"D16", status:"待訂", where:"galleriaborghese 官網", note:"一定要預約時段，每小時一場、每場 2 小時；1/3 是當月第一個週日免費，但仍要預約，名額搶很快；週一休館"},
   {id:"flight-home", item:"回程機票 羅馬 → 伊斯坦堡 → 台北（土航，1/3 20:05）", day:"D16", status:"待訂", where:"土耳其航空官網", note:"FCO 20:05 起飛，伊斯坦堡轉機，1/4 17:40 到桃園；1/4 已排請假。華航直飛冬季只有週一、週三，1/3 沒班"},
 ];
@@ -724,7 +724,7 @@ const LEGS = [
   {day:"D14", from:"納沃納廣場", to:"賈尼科洛山丘", mode:"計程車", how:"17:15，約 10 分鐘、約 €10–12；走上坡約 25 分鐘。", tip:""},
   {day:"D14", from:"賈尼科洛山丘", to:"住處", mode:"計程車", how:"約 20 分鐘、約 €18–22。", tip:""},
   {day:"D15", from:"住處", to:"導覽集合點 Diplomatic Hotel（Via Plauto 24）", mode:"地鐵 / 計程車", how:"07:15 出門；地鐵 A 線 Termini 到 Ottaviano 約 15 分鐘，再走約 10 分鐘；計程車約 15–20 分鐘、約 €15–18。08:00 開始，提早 15 分鐘到。", tip:""},
-  {day:"D15", from:"梵蒂岡博物館", to:"聖彼得大教堂", mode:"步行", how:"導覽團從西斯汀直接走進教堂；自己買票的話，要從博物館出口繞到聖彼得廣場約 15–20 分鐘，再排安檢。", tip:""},
+  {day:"D15", from:"梵蒂岡博物館", to:"聖彼得大教堂 → 圓頂", mode:"步行", how:"導覽團從西斯汀直接走進教堂；結束後在教堂內跟著藍色路線（BLUE）指標走到 Sobieski 電梯口，11:15 前到。", tip:"如果導覽是從教堂外結束，就走 Via di Porta Angelica 的線上預約通道，掃 QR Code 再過安檢，要預留 30 分鐘。"},
   {day:"D15", from:"聖彼得廣場", to:"Trastevere", mode:"步行 / 計程車", how:"14:30，經聖天使城堡沿台伯河走約 30 分鐘；計程車約 10 分鐘、約 €10–12。", tip:""},
   {day:"D15", from:"Trastevere", to:"住處", mode:"計程車", how:"21:00，約 20 分鐘、約 €18–22。", tip:"Trastevere 沒有地鐵，晚上用 FREENOW 叫車最方便。"},
   {day:"D16", from:"住處", to:"Porta Portese 市集", mode:"計程車", how:"09:00 出發，約 15 分鐘、約 €15。", tip:""},
@@ -785,7 +785,7 @@ const URGENT = {
   "madame-brasserie": ["now", "已訂"],
   "seine-cruise":    ["later", "一日票不用選時段，不難買"],
   "gondola":         ["later", "現場包船即可"],
-  "stpeter-dome":    ["later", "當天排隊也可以"],
+  "stpeter-dome":    ["later", "已訂"],
 };
 const UG_LEVELS = [
   {k:"now", t:"現在就訂", d:"已經開放，而且最容易被訂光"},
