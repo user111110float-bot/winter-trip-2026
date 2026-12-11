@@ -110,6 +110,10 @@ ol.plan li:first-child{border-top:0}
 .hl b{display:block;margin-top:6px;font-size:15px}
 .hl p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
 .tips{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:14px}
+.todaybox{display:block;width:100%;text-align:left;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);font:inherit;font-size:14px;color:var(--ink)}
+.todaybox b{display:block;font-size:15px;color:var(--c)}
+.todaybox span{color:var(--muted)}
+.todaybox ul{margin:6px 0 0;padding-left:18px}
 .alerts{list-style:none;margin:0;padding:12px 16px;border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);border-radius:0 12px 12px 0;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
 .alerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
 .ak{font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 8px;line-height:18px;white-space:nowrap}
@@ -981,6 +985,20 @@ const h = location.hash.replace("#", "").toLowerCase();
 if (/^d\d+$/.test(h) && +h.slice(1) <= DAYS.length) state.day = +h.slice(1) - 1;
 else if (["day","ov","tr","sv","ug","bk"].includes(h)) state.tab = h;
 else { const sd2 = +store.get("hm-day"); if (sd2 >= 0 && sd2 < DAYS.length) state.day = sd2; const st = store.get("hm-tab"); if (["day","ov","tr","sv","ug","bk"].includes(st)) state.tab = st; }
+const TODAY_I = (() => { const t = new Date(); return Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(sy, sm - 1, sd)) / 864e5); })();
+if (!h && TODAY_I >= 0 && TODAY_I < DAYS.length) { state.tab = "day"; state.day = TODAY_I; }
+const todayBox = d => {
+  if (TODAY_I < 0) {
+    if (d.i !== 0) return "";
+    const n = -TODAY_I - 1;
+    return `<div class="todaybox"><b>${n === 0 ? "今晚 22:00 出發" : `出發倒數 ${n} 天`}</b><span>下面標「要做」和「期限」的，記得出發前處理</span></div>`;
+  }
+  if (TODAY_I >= DAYS.length) return "";
+  if (d.i !== TODAY_I) return `<button class="todaybox" data-go="${TODAY_I}"><b>今天是 ${DAYS[TODAY_I].id}・${DAYS[TODAY_I].date}</b><span>點這裡回到今天</span></button>`;
+  const nx = DAYS[d.i + 1];
+  const items = nx ? (ALERTS[nx.id] || []).filter(a => a[0] === "do" || a[0] === "due") : [];
+  return `<div class="todaybox"><b>今天・${d.date}（${d.wk}）</b>${nx ? `<span>明天 ${nx.date}：${esc(nx.short)}${items.length ? "，今晚先準備：" : ""}</span>${items.length ? `<ul>${items.map(a => `<li>${esc(a[1])}</li>`).join("")}</ul>` : ""}` : "<span>最後一天，一路順風</span>"}</div>`;
+};
 
 // header
 document.getElementById("tripTitle").textContent = TRIP.title;
@@ -1187,6 +1205,7 @@ function renderDay(){
   <article class="day" style="--c:${d.c}">
     <div class="day-head"><div class="dlabel">${d.id} / ${DAYS.length}<span>${d.date}（${d.wk}）· ${esc(SEGMENTS[d.seg].name)}</span></div>
       <div class="nav"><button data-go="${state.day - 1}" ${prev ? "" : "disabled"} aria-label="前一天">← 前一天</button><button data-go="${state.day + 1}" ${next ? "" : "disabled"} aria-label="後一天">後一天 →</button></div></div>
+    ${todayBox(d)}
     <h2>${esc(d.city)}</h2>
     <div class="theme">${esc(d.theme)}</div>
     ${mapImg(d.id)}
