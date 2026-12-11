@@ -110,6 +110,10 @@ ol.plan li:first-child{border-top:0}
 .hl b{display:block;margin-top:6px;font-size:15px}
 .hl p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
 .tips{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:14px}
+.alerts{list-style:none;margin:0;padding:12px 16px;border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);border-radius:0 12px 12px 0;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.alerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
+.ak{font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 8px;line-height:18px;white-space:nowrap}
+.ak-do{color:var(--bad)}.ak-due{color:var(--warn)}.ak-note{color:var(--muted)}.ak-entry{color:var(--ok)}
 .daytodo{display:flex;flex-direction:column;gap:6px}
 .foot-nav{display:flex;justify-content:space-between;gap:10px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
 .foot-nav button{text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;max-width:48%}
@@ -672,6 +676,8 @@ const BOOKINGS = [
 ];
 
 /* 交通：每一段怎麼移動。mode 是交通方式，tip 是要注意的地方 */
+const ALERTS = {"D1": [["do", "出發前：到法航「管理我的預訂」確認 12/28 AF1726 有沒有含托運行李，沒有就先在網路加購"], ["do", "出發前：在 GetYourGuide App 幫 12/31 鬥獸場導覽填好兩人全名，業者要用全名開正式門票"], ["do", "出發前：傳訊息給威尼斯飯店（12/28 約 15:45 到）和羅馬住處（12/30 約 15:30 到，問 1/3 能不能寄放行李到 14:45）"], ["do", "12/16 起：在迪士尼 App 線上報到、拿電子 MagicPass"], ["due", "免費取消期限：12/16 第一間迪士尼飯店套裝、12/18 第二間迪士尼飯店套裝、12/19 08:45 聖誕老人村行程、12/20 09:00 雪地摩托、12/21 19:00 極光團、12/22 巴黎飯店、12/23 羅馬住處"], ["entry", "第一次進申根是在羅瓦涅米機場，要錄 EES 指紋和照片，預留排隊時間；出發前一週到 europa.eu/etias 確認 ETIAS 還沒啟用（只有 europa.eu 是官網）"], ["note", "確認旅遊保險（或信用卡附贈）有沒有涵蓋班機延誤和行李遺失"]], "D2": [["note", "09:00 在聖誕老人村 Joulumaantie 5 集合，錯過不退款；業者會在前 1–2 天用 email 聯絡"], ["due", "12/19 08:45 前可免費取消"]], "D3": [["do", "前一晚請櫃台叫好 08:15 的計程車，08:40 前到市中心 Valtakatu 26 報到"], ["note", "開車的人要帶駕照正本加國際駕照，兩人都帶護照；不能帶大包包"]], "D4": [["note", "09:00 在飯店門口等 YourBus"], ["do", "極光團約 8 小時，大概凌晨 3 點才回來；出門前先把行李收好，明天 11:00 退房、13:15 的飛機"]], "D5": [["note", "芬蘭航空托運每人 23 公斤，戰利品注意重量；赫爾辛基轉機是申根內，不用再過海關"], ["note", "Magical Shuttle 接駁票會在幾天前寄 email，先存在手機；PhotoPass+ 卡要到飯店櫃台領"]], "D6": [["do", "平安夜晚餐還沒訂：每天早上打開迪士尼 App 搜一次，訂不到就在飯店餐廳用 Plus 餐券吃"], ["note", "平安夜特別菜單，餐券只能抵面額，差額自付"], ["note", "Cascade of Lights 觀賞區提早 15 分鐘到，開演前 10 分鐘關閉入口"]], "D7": [["note", "Tales of Magic 觀賞區提早 30 分鐘到（Frontierland 入口旁），開演前 10 分鐘關閉"], ["note", "兩份套裝的門票今天重疊，明天那張可能用不到，除非早上先進園再去 Outlet"]], "D8": [["note", "Batobus 24 小時票從第一次上船開始算，可用到明天 15:30；15:45 前沒船就改搭地鐵"], ["note", "Madame Brasserie 不能穿運動服和拖鞋，包包會檢查；退稅單收好，回程在羅馬機場一起辦"]], "D9": [["note", "羅浮宮 09:00 時段準時到；Galerie Dior 14:30 後 30 分鐘內要入場，不能帶大包包"], ["note", "Monsieur Dior 下午茶座位只保留到 16:15"]], "D10": [["do", "確認法航托運行李已處理好；CDG 是 2F 航廈"], ["note", "威尼斯飯店 14:30–21:00 入住，不能取消也不能改"]], "D11": [["note", "回程最晚搭 13:30 左右的船；冬天 30–60 分鐘一班，班次先在 ACTV App 查"], ["note", "大教堂 14:30 前後 15 分鐘內入場，要遮肩膀和膝蓋，背包超過 40×30×20 cm 不能進"], ["note", "道奇宮最後入場 17:00；貢多拉 30 分鐘固定價 €90，上船前先講好"], ["note", "冬天可能漲潮淹水（acqua alta），出門前看預報"]], "D12": [["note", "飯店 10:00 前退房；Italo 發車前 2 分鐘停止上車，行李要掛名牌"], ["do", "Italo 誤點超過 30 分鐘，就從 Termini 直接搭計程車去萬神殿，行李晚點再放"], ["note", "萬神殿記名制，帶護照"]], "D13": [["note", "08:30 前到君士坦丁凱旋門，帶護照；這個方案不含地下層"], ["due", "想換成含地下層的方案，要在 12/24 08:45 前決定（免費取消期限）"], ["note", "噴泉前的水池區 22:00 就關閉，晚餐後 22:30 前走過去卡位；跨年夜計程車難叫，回程走路或搭地鐵"]], "D14": [["note", "1/1 大眾運輸早上 8 點才開；博物館和鬥獸場休館"], ["note", "三鐘經散場人很多，13:45 往餐廳走；晚餐不用訂位"]], "D15": [["note", "07:15 出門；梵蒂岡要遮膝蓋和肩膀"], ["note", "圓頂 11:15 前到 Sobieski 電梯入口"], ["do", "今晚先把行李大致打包"]], "D16": [["do", "10:30 前退房，確認房東能寄放行李到 14:45，不行就寄放在 Termini 車站"], ["note", "跳蚤市場人多注意扒手；Aventino 有一段上坡"], ["note", "退稅在 FCO 先辦再報到，退稅商品放手提行李；離境也要刷 EES"]]};
+const AK = {"do": "要做", "due": "期限", "note": "注意", "entry": "入境"};
 const LEGS = [
   {day:"D1", from:"台北", to:"羅瓦涅米", mode:"飛機", how:"土耳其航空 TK25 12/18 22:00 起飛，在伊斯坦堡轉 TK1749，12/19 13:30 到羅瓦涅米，行李直掛；全程約 21.5 小時。", tip:"伊斯坦堡不屬於申根區，第一次入境申根是在羅瓦涅米機場，要做指紋和拍照的入境登記（EES）。"},
   {day:"D1", from:"羅瓦涅米機場", to:"森林玻璃屋", mode:"計程車", how:"入境登記加領行李約 30–60 分鐘；機場外排班計程車約 10 分鐘、約 €20–30。", tip:"不用預約；當地叫車可以用 Meneva App。"},
@@ -1201,6 +1207,7 @@ function renderDay(){
     <div id="daymap" class="daymap"></div><div class="maphint">數字是當天的順序，箭頭是移動方向；✈ 點狀弧線＝飛機，實線＝火車，虛線＝當地移動（點點＝搭船）</div>${pinLegend(d.id)}
     ${routeUrl(d) ? `<a class="routebtn" href="${routeUrl(d)}" target="_blank" rel="noopener">在 Google 地圖看今天路線<span>${d.route.length} 個地點</span></a>` : ""}
     <dl class="facts"><div><dt>住宿</dt><dd>${esc(d.stay)}</dd></div><div><dt>交通</dt><dd>${esc(d.transport)}</dd></div><div><dt>氣溫</dt><dd>${esc(d.temp)}</dd></div></dl>
+    ${ALERTS[d.id]?.length ? `<div class="sec-t">注意事項</div><ul class="alerts">${ALERTS[d.id].map(a => `<li><span class="ak ak-${a[0]}">${AK[a[0]]}</span><span>${esc(a[1])}</span></li>`).join("")}</ul>` : ""}
     <div class="sec-t">今日行程</div>
     <ol class="plan">${d.plan.map((p, i) => `<li><div class="tm">${esc(p.t)}</div><div><div class="pt">${pinBadge(d.id, i)}${esc(p.title)}</div><div class="pd">${esc(p.desc)}</div>${p.map ? `<a class="maplink" href="${mapUrl(p.map)}" target="_blank" rel="noopener">在 Google 地圖開啟</a>` : ""}</div></li>`).join("")}</ol>
     ${d.hl?.length ? `<div class="sec-t">亮點</div><div class="hl">${d.hl.map(x => `<div><span class="tag">${esc(x.tag)}</span><b>${esc(x.title)}</b><p>${esc(x.desc)}</p></div>`).join("")}</div>` : ""}
